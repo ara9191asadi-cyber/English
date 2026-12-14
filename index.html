@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس ۳ زبان انگلیسی هشتم - My Hobbies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 6px 18px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #777;
+            transition: all 0.3s;
+            position: relative;
+            min-width: 120px;
+        }
+
+        .tab-btn:hover {
+            background: #eef1ff;
+            color: #667eea;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            background: #fff;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            width: 5px;
+            height: 28px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 3px;
+        }
+
+        /* Vocab cards */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .vocab-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .vocab-card .en {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .vocab-card .fa {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .vocab-card .emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Grammar */
+        .grammar-box {
+            background: #f0f4ff;
+            border-right: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .grammar-box h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .example {
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            direction: ltr;
+            text-align: left;
+            font-weight: 500;
+            border-left: 4px solid #f5576c;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .example .fa-translation {
+            display: block;
+            direction: rtl;
+            text-align: right;
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: normal;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            direction: ltr;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        table th {
+            background: #667eea;
+            color: #fff;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* Dialogue */
+        .dialogue {
+            background: #fdfbff;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .speech {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .speech.teacher {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .speech.teacher .avatar {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .bubble {
+            background: #fff;
+            padding: 12px 18px;
+            border-radius: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            max-width: 75%;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .speech.teacher .bubble {
+            background: #ffe8f0;
+        }
+
+        .bubble .fa-translation {
+            display: block;
+            direction: rtl;
+            text-align: right;
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #ddd;
+            font-weight: normal;
+        }
+
+        /* Quiz */
+        .quiz-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .quiz-item.correct {
+            border-color: #28a745;
+            background: #e8f5e9;
+        }
+
+        .quiz-item.wrong {
+            border-color: #dc3545;
+            background: #ffebee;
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 12px;
+            direction: ltr;
+            text-align: left;
+            font-size: 1.05rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .quiz-option {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: #fff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            background: #667eea;
+            color: #fff;
+        }
+
+        .quiz-option.selected {
+            background: #667eea;
+            color: #fff;
+        }
+
+        .quiz-option.correct-answer {
+            background: #28a745;
+            border-color: #28a745;
+            color: #fff;
+        }
+
+        .quiz-option.wrong-answer {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: #fff;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.ok {
+            color: #28a745;
+        }
+
+        .feedback.no {
+            color: #dc3545;
+        }
+
+        .score-box {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        button.action-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        button.action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            background: #2d2d44;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .tab-btn { font-size: 0.85rem; padding: 14px 5px; min-width: 80px; }
+            .tab-content { padding: 20px 15px; }
+            .bubble { max-width: 80%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 زبان انگلیسی هشتم</h1>
+            <p>درس سوم: My Hobbies (سرگرمی‌های من)</p>
+            <span class="badge">Lesson 3 - Grade 8</span>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('vocab', this)">🔤 واژگان</button>
+            <button class="tab-btn" onclick="showTab('grammar', this)">📝 گرامر</button>
+            <button class="tab-btn" onclick="showTab('dialogue', this)">💬 مکالمه</button>
+            <button class="tab-btn" onclick="showTab('quiz', this)">✅ تمرین</button>
+        </div>
+
+        <!-- VOCABULARY -->
+        <div id="vocab" class="tab-content active">
+            <h2>واژگان درس سوم</h2>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="speak('hobby')">
+                    <span class="emoji">🎨</span>
+                    <div class="en">hobby</div>
+                    <div class="fa">سرگرمی، علاقه</div>
+                </div>
+                <div class="vocab-card" onclick="speak('collect')">
+                    <span class="emoji">📦</span>
+                    <div class="en">collect</div>
+                    <div class="fa">جمع‌آوری کردن</div>
+                </div>
+                <div class="vocab-card" onclick="speak('stamp')">
+                    <span class="emoji">📮</span>
+                    <div class="en">stamp</div>
+                    <div class="fa">تمبر</div>
+                </div>
+                <div class="vocab-card" onclick="speak('coin')">
+                    <span class="emoji">🪙</span>
+                    <div class="en">coin</div>
+                    <div class="fa">سکه</div>
+                </div>
+                <div class="vocab-card" onclick="speak('draw')">
+                    <span class="emoji">✏️</span>
+                    <div class="en">draw</div>
+                    <div class="fa">نقاشی کشیدن</div>
+                </div>
+                <div class="vocab-card" onclick="speak('paint')">
+                    <span class="emoji">🖌️</span>
+                    <div class="en">paint</div>
+                    <div class="fa">رنگ‌آمیزی کردن</div>
+                </div>
+                <div class="vocab-card" onclick="speak('read')">
+                    <span class="emoji">📖</span>
+                    <div class="en">read</div>
+                    <div class="fa">خواندن</div>
+                </div>
+                <div class="vocab-card" onclick="speak('book')">
+                    <span class="emoji">📚</span>
+                    <div class="en">book</div>
+                    <div class="fa">کتاب</div>
+                </div>
+                <div class="vocab-card" onclick="speak('story')">
+                    <span class="emoji">📕</span>
+                    <div class="en">story</div>
+                    <div class="fa">داستان</div>
+                </div>
+                <div class="vocab-card" onclick="speak('interesting')">
+                    <span class="emoji">😃</span>
+                    <div class="en">interesting</div>
+                    <div class="fa">جالب</div>
+                </div>
+                <div class="vocab-card" onclick="speak('favorite')">
+                    <span class="emoji">⭐</span>
+                    <div class="en">favorite</div>
+                    <div class="fa">مورد علاقه</div>
+                </div>
+                <div class="vocab-card" onclick="speak('free time')">
+                    <span class="emoji">🕐</span>
+                    <div class="en">free time</div>
+                    <div class="fa">وقت آزاد</div>
+                </div>
+            </div>
+            <p style="margin-top:20px; color:#888; font-size:0.9rem;">💡 روی هر کارت کلیک کنید تا تلفظ آن را بشنوید.</p>
+        </div>
+
+        <!-- GRAMMAR -->
+        <div id="grammar" class="tab-content">
+            <h2>گرامر درس</h2>
+
+            <div class="grammar-box">
+                <h3>1️⃣ Present Simple - حال ساده</h3>
+                <p>برای بیان کارهای روزمره و علاقه‌مندی‌ها از زمان حال ساده استفاده می‌کنیم.</p>
+                <div class="example">
+                    I <strong>like</strong> reading books.
+                    <span class="fa-translation">من خواندن کتاب را دوست دارم.</span>
+                </div>
+                <div class="example">
+                    She <strong>collects</strong> stamps.
+                    <span class="fa-translation">او تمبر جمع‌آوری می‌کند.</span>
+                </div>
+                <div class="example">
+                    My brother <strong>draws</strong> pictures.
+                    <span class="fa-translation">برادرم نقاشی می‌کشد.</span>
+                </div>
+            </div>
+
+            <div class="grammar-box">
+                <h3>2️⃣ Verb + -ing (Gerund) - فعل + ing</h3>
+                <p>بعد از افعالی مثل <strong>like, love, enjoy</strong> فعل به صورت ing دار می‌آید.</p>
+                <div class="example">
+                    I like <strong>painting</strong>.
+                    <span class="fa-translation">من نقاشی کردن را دوست دارم.</span>
+                </div>
+                <div class="example">
+                    He enjoys <strong>collecting</strong> coins.
+                    <span class="fa-translation">او از جمع‌آوری سکه لذت می‌برد.</span>
+                </div>
+            </div>
+
+            <div class="grammar-box">
+                <h3>3️⃣ جدول صرف افعال</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Verb (like)</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>I / You / We / They</td><td>like</td><td>They like reading.</td></tr>
+                        <tr><td>He / She / It</td><td>likes</td><td>She likes drawing.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DIALOGUE -->
+        <div id="dialogue" class="tab-content">
+            <h2>مکالمه درس</h2>
+            <div class="dialogue">
+                <div class="speech">
+                    <div class="avatar">👩</div>
+                    <div class="bubble">
+                        Hi Ali! What is your hobby?
+                        <span class="fa-translation">سلام علی! سرگرمی تو چیست؟</span>
+                    </div>
+                </div>
+                <div class="speech">
+                    <div class="avatar">👦</div>
+                    <div class="bubble">
+                        Hi Sara! I like collecting stamps.
+                        <span class="fa-translation">سلام سارا! من جمع‌آوری تمبر را دوست دارم.</span>
+                    </div>
+                </div>
+                <div class="speech">
+                    <div class="avatar">👩</div>
+                    <div class="bubble">
+                        That's interesting! How many stamps do you have?
+                        <span class="fa-translation">این جالب است! چند تا تمبر داری؟</span>
+                    </div>
+                </div>
+                <div class="speech">
+                    <div class="avatar">👦</div>
+                    <div class="bubble">
+                        I have about 200 stamps from different countries.
+                        <span class="fa-translation">من حدود ۲۰۰ تمبر از کشورهای مختلف دارم.</span>
+                    </div>
+                </div>
+                <div class="speech">
+                    <div class="avatar">👩</div>
+                    <div class="bubble">
+                        Wow! My hobby is painting. I paint flowers.
+                        <span class="fa-translation">وای! سرگرمی من نقاشی است. من گل‌ها را نقاشی می‌کنم.</span>
+                    </div>
+                </div>
+                <div class="speech">
+                    <div class="avatar">👦</div>
+                    <div class="bubble">
+                        Painting is a great hobby! I want to learn it too.
+                        <span class="fa-translation">نقاشی سرگرمی عالی‌ای است! من هم می‌خواهم یاد بگیرم.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz" class="tab-content">
+            <h2>تمرین تعاملی</h2>
+            <div id="quizContainer"></div>
+            <div id="scoreBox" class="score-box" style="display:none;"></div>
+        </div>
+
+        <footer>
+            ساخته شده با ❤️ برای دانش‌آموزان پایه هشتم | Lesson 3: My Hobbies
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching
+        function showTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // Text-to-speech
+        function speak(word) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                speechSynthesis.cancel();
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Quiz data
+        const quizData = [
+            {
+                question: "I like ______ books in my free time.",
+                options: ["read", "reading", "reads", "to reading"],
+                answer: "reading"
+            },
+            {
+                question: "She ______ stamps from different countries.",
+                options: ["collect", "collects", "collecting", "to collect"],
+                answer: "collects"
+            },
+            {
+                question: "What does 'hobby' mean in Persian?",
+                options: ["شغل", "سرگرمی", "درس", "ورزش"],
+                answer: "سرگرمی"
+            },
+            {
+                question: "My hobby is ______ pictures.",
+                options: ["draw", "draws", "drawing", "to draw"],
+                answer: "drawing"
+            },
+            {
+                question: "He enjoys ______ coins.",
+                options: ["collect", "collects", "collecting", "collected"],
+                answer: "collecting"
+            }
+        ];
+
+        let score = 0;
+        let answered = 0;
+
+        function buildQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            score = 0;
+            answered = 0;
+            document.getElementById('scoreBox').style.display = 'none';
+
+            quizData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-item';
+                div.id = 'quiz-' + index;
+
+                const q = document.createElement('div');
+                q.className = 'quiz-question';
+                q.textContent = (index + 1) + '. ' + item.question;
+                div.appendChild(q);
+
+                const opts = document.createElement('div');
+                opts.className = 'quiz-options';
+
+                item.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option';
+                    btn.textContent = opt;
+                    btn.onclick = () => checkAnswer(index, opt, btn);
+                    opts.appendChild(btn);
+                });
+
+                div.appendChild(opts);
+
+                const fb = document.createElement('div');
+                fb.className = 'feedback';
+                fb.id = 'feedback-' + index;
+                div.appendChild(fb);
+
+                container.appendChild(div);
+            });
+
+            // Reset button
+            const resetBtn = document.createElement('button');
+            resetBtn.className = 'action-btn';
+            resetBtn.textContent = '🔄 شروع مجدد';
+            resetBtn.onclick = buildQuiz;
+            container.appendChild(resetBtn);
+        }
+
+        function checkAnswer(index, selected, btn) {
+            const item = quizData[index];
+            const parent = document.getElementById('quiz-' + index);
+            const feedback = document.getElementById('feedback-' + index);
+
+            // Prevent multiple answers for same question
+            if (parent.classList.contains('correct') || parent.classList.contains('wrong')) return;
+
+            // Disable all options
+            parent.querySelectorAll('.quiz-option').forEach(b => {
+                b.style.pointerEvents = 'none';
+                if (b.textContent === item.answer) {
+                    b.classList.add('correct-answer');
+                }
+            });
+
+            if (selected === item.answer) {
+                parent.classList.add('correct');
+                feedback.textContent = '✅ آفرین! پاسخ صحیح است.';
+                feedback.classList.add('show', 'ok');
+                score++;
+            } else {
+                parent.classList.add('wrong');
+                btn.classList.add('wrong-answer');
+                feedback.textContent = '❌ پاسخ نادرست. پاسخ صحیح: ' + item.answer;
+                feedback.classList.add('show', 'no');
+            }
+
+            answered++;
+
+            if (answered === quizData.length) {
+                setTimeout(showScore, 500);
+            }
+        }
+
+        function showScore() {
+            const box = document.getElementById('scoreBox');
+            const percent = Math.round((score / quizData.length) * 100);
+            let message = '';
+            if (percent === 100) message = '🏆 عالی! تمام پاسخ‌ها صحیح است!';
+            else if (percent >= 60) message = '👍 خوب بود! بیشتر تمرین کن.';
+            else message = '📚 نیاز به تمرین بیشتری داری.';
+
+            box.innerHTML = `امتیاز شما: ${score} از ${quizData.length} (${percent}%)<br>${message}`;
+            box.style.display = 'block';
+        }
+
+        // Initialize quiz
+        buildQuiz();
+    </script>
+</body>
+</html>
